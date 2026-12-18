@@ -1,11 +1,151 @@
-AI PROMPT LOG (one entry per use; final prompts + relevant responses summarised)
-=======================================================================
-Entry #   :
-Step      :
-Tool/ver  :
-Date      :
-Final prompt:
-Response summary:
-What I verified and how:
-Action taken / outcome:
------------------------------------------------------------------------
+========================================================================
+AI PROMPT & INTERACTION LOG — StockMarketProject (BDACAP Project 1)
+Student: Adedapo Owoeye (limitless-26)
+Project Folder: Documents\StockMarketProject
+AI Tools Used: ChatGPT (assisted explanations, troubleshooting, script structuring, and documentation review)
+Verification Rule Followed: Every AI-generated snippet, table, or explanation was executed, checked against official docs, or verified against actual terminal/CSV output before inclusion.
+========================================================================
+
+[DAY 1 — PART 1: ENVIRONMENT SETUP & TROUBLESHOOTING]
+Tool: Claude
+
+Prompt 1:
+"Help me confirm my Python, VS Code, JupyterLab, and required package setup for a Windows financial data project. I need to verify Python 3.13, pandas, numpy, matplotlib, scikit-learn, yfinance, and jupyterlab, and understand what pip list and pip check should show."
+
+What I did with the response:
+- Verified Python version via `python --version` and `py -3.13 --version`.
+- Installed/verified libraries using `py -3.13 -m pip install ...`.
+- Ran `py -3.13 -m pip list` and `py -3.13 -m pip check`.
+- Ran the 5-library import cell in notebooks/environment_import_test.ipynb and confirmed no errors.
+- Recorded the troubleshooting account in evidence/Step_1.6_AI_Troubleshooting_Account.md.
+
+========================================================================
+
+[DAY 2 — PART 2: API ACCESS & DATA CONNECTIVITY]
+Tool: Claude
+
+Prompt 2 (Step 2.3 — Alpha Vantage script):
+"Complete the TODO functions in scripts/fetch_aapl_alpha.py so it reads ALPHA_VANTAGE_API_KEY from the environment or getpass (never hard-coded), calls TIME_SERIES_DAILY for AAPL with a 30-second timeout, prints record count and 5 most recent OHLCV rows, and handles Note, Information, Error Message, network/HTTP errors, and bad JSON."
+
+What I did with the response:
+- Pasted completed script into scripts/fetch_aapl_alpha.py with AI declaration at top.
+- Entered API key privately via getpass prompt.
+- Ran `py -3.13 scripts/fetch_aapl_alpha.py` in VS Code terminal.
+- Verified actual output: 100 daily AAPL records retrieved and 5 most recent trading days printed with Open/High/Low/Close/Volume.
+- Saved screenshot (no key visible).
+
+Prompt 3 (Steps 2.4 & 2.5 — yfinance script & sample CSV):
+"Complete fetch_aapl_yfinance.py to download 1 month of daily AAPL data (period='1mo', interval='1d', auto_adjust=False, progress=False), display first/last 5 rows, count, and column names, flatten MultiIndex columns, move Date to a column, reorder to Date, Open, High, Low, Close, Adj Close, Volume, and save to data/raw/aapl_sample.csv with index=False."
+
+What I did with the response:
+- Updated scripts/fetch_aapl_yfinance.py and ran it.
+- Verified actual output: 22 trading-day records, MultiIndex noted, CSV saved to data/raw/aapl_sample.csv.
+- Opened the CSV in VS Code and confirmed exactly 7 headers in required order, 22 data rows, and no extra numeric index column.
+
+========================================================================
+
+[DAY 3 — PART 3: GIT, GITHUB, FOLDER REVIEW & DOCUMENTATION]
+Tool: Claude
+
+Prompt 4 (Step 3.2–3.3 — Git/GitHub commands check):
+"Vet my Git remote and push commands for a private GitHub repo named StockMarketProject under my username limitless-26, and confirm no API keys were committed."
+
+What I did with the response:
+- Ran `git log --stat -1` and `git grep -i "apikey\|ALPHA_VANTAGE\|secret"` to vet the commit.
+- Initialized main branch (`git init -b main`), committed 25 files (`Initial commit: stock market data project`), connected remote origin, and pushed to private GitHub repo.
+- Confirmed on GitHub that folders/files uploaded and repo is Private.
+
+Prompt 5 (Step 3.5 — README completion):
+"Complete my README.md with AI declaration, overview, objectives, data sources, folder layout table, technologies, current progress (completed tasks only), future work (planned), and security rules, matching my actual project state."
+
+What I did with the response:
+- Pasted updated README.md into project root, checked it against actual folders and scripts, ticked only completed progress items, and committed/pushed (`Add project documentation`).
+
+Prompt 6 (Step 3.6 — AI folder structure review):
+"Review this folder structure for a Python financial data project and suggest improvements while keeping required folder names fixed."
+
+What I did with the response:
+- Kept all required paths intact (`data/raw`, `scripts`, `notebooks`, `outputs`, `docs`, `evidence`).
+- Confirmed `.vs/` cache exclusion in `.gitignore` and noted `data/processed/` as future refinement.
+- Recorded summary in evidence folder and committed/pushed.
+
+========================================================================
+
+[DAY 4 — PART 4: DATA SOURCING STRATEGY DESIGN]
+Tool: Claude
+
+Prompt 7 (Step 4.1 — Financial Data Providers):
+"Complete Financial_Data_Providers.md for StockMarketProject covering Alpha Vantage, Yahoo Finance (yfinance), and FRED, including verified data offered, reasons for consideration, and roles for historical stock OHLCV vs complementary economic data."
+
+What I did with the response:
+- Opened each provider's official website/documentation link in browser to verify links work.
+- Saved completed docs/Financial_Data_Providers.md and committed.
+
+Prompt 8 (Step 4.2 — Provider Comparison):
+"Complete Financial_Data_Comparison.md comparing Alpha Vantage, Yahoo Finance (yfinance), and FRED using the required columns Provider, Data Types, Coverage, Update Frequency, and Licensing, noting that yfinance is an unofficial library and including preliminary findings, conclusion, and references."
+
+What I did with the response:
+- Checked provider terms links (Alpha Vantage Terms, Yahoo Terms, FRED Terms of Use) in browser.
+- Saved completed docs/Financial_Data_Comparison.md.
+
+Prompt 9 (Step 4.3 — AI Data Source Evaluation):
+"I am building a Python stock-market project that needs historical daily OHLCV data for five U.S. tickers (AAPL, MSFT, TSLA, AMZN, GOOG) for one year. In Part 2, I tested Alpha Vantage (TIME_SERIES_DAILY) and got 100 daily AAPL records via a private API key, and I tested yfinance (period='1mo', interval='1d', auto_adjust=False) and got 22 daily AAPL records saved to CSV. Compare Alpha Vantage, Yahoo Finance (yfinance), and FRED on data types, coverage, update frequency, licensing, reliability, accessibility, and suitability. Give strengths, limitations, and a suggested role for each, and clearly separate documented capabilities, observed results from my tests, and assumptions that still need testing."
+
+What I did with the response:
+- Cross-checked claims against provider docs and Part 2 terminal outputs.
+- Recorded final decisions in docs/AI_Data_Source_Evaluation.md: yfinance primary bulk source, Alpha Vantage direct-API/verification source, FRED future macroeconomic context only.
+- Logged prompt in this file.
+
+Prompt 10 (Step 4.4 — Sourcing Strategy Document SSD.pdf):
+"Organize my verified provider comparison, AI evaluation, and planned quality checks into the required sections for SSD.pdf, keeping decisions consistent with my Markdown docs and labeling unperformed steps as planned."
+
+What I did with the response:
+- Built document in Microsoft Word, compared against the three Markdown docs, ensured all planned/future checks were labeled as planned, saved as docs/SSD.pdf and verified it opened and was readable.
+- Updated docs/SSD_outline.md with the same completed text for repo consistency.
+
+========================================================================
+
+[DAY 5 — PART 5: FIVE-TICKER COLLECTION & DATA VALIDATION]
+Tool: Claude
+
+Prompt 11 (Step 5.1 — Selected Tickers):
+"Complete Selected_Tickers.md for StockMarketProject listing five U.S. companies (AAPL, MSFT, TSLA, AMZN, GOOG) with company names, stock exchanges, selection rationale, data specification, and storage paths."
+
+What I did with the response:
+- Verified each company name and Nasdaq exchange listing on Yahoo Finance before saving docs/Selected_Tickers.md.
+
+Prompt 12 (Steps 5.2 & 5.3 — fetch_five_tickers.py):
+"Complete fetch_five_tickers.py to download 1 year of daily OHLCV data for AAPL, MSFT, TSLA, AMZN, GOOG via yfinance (period='1y', interval='1d', auto_adjust=False), print first 5 rows and record count per ticker, handle empty/failed tickers, and save data/raw/<TICKER>.csv with Date formatted YYYY-MM-DD, six required columns, and no index."
+
+What I did with the response:
+- Ran `py -3.13 scripts/fetch_five_tickers.py`.
+- Initial run skipped GOOG due to temporary yfinance empty response ("possibly delisted; no price data found"). I re-ran the script and verified all five tickers succeeded and saved: AAPL.csv, MSFT.csv, TSLA.csv, AMZN.csv, GOOG.csv (plus existing aapl_sample.csv).
+- Checked CSV structure (Date, Open, High, Low, Close, Volume; no index column; YYYY-MM-DD dates).
+
+Prompt 13 (Step 5.4 — check_data_quality.py):
+"Complete check_data_quality.py to inspect the five ticker CSV files in data/raw/ for required columns, missing values, invalid/duplicate dates, calendar gaps over 3 days, invalid OHLCV rows, negative volume, PASS/REVIEW status logic, and save outputs/data_quality_summary.csv without modifying raw data."
+
+What I did with the response:
+- Pasted completed script and ran `py -3.13 scripts/check_data_quality.py`.
+- Confirmed actual output for all five tickers: Status PASS, Records 251, Missing 0, Invalid Dates 0, Duplicate Dates 0, Gaps>3d 7 (flagged only), Invalid OHLC 0, Negative Volume 0.
+- Inspected outputs/data_quality_summary.csv to confirm all five tickers and required 9 columns.
+
+Prompt 14 (Step 5.5 — AI Data Integrity Review):
+"Based on my five ticker CSVs (AAPL, MSFT, TSLA, AMZN, GOOG) with 1 year of daily yfinance OHLCV data and my completed check_data_quality.py inspection, recommend additional sanity checks in a table with columns Sanity Check, Purpose, Implementation Suggestion, and Priority. Distinguish weekends/holidays from genuinely missing trading days."
+
+What I did with the response:
+- Separated completed checks (Step 5.4) from proposed checks (not yet run): trading-calendar alignment against NYSE holidays, zero-volume rows, stale/constant OHLC prices, extreme daily return outliers, cross-source AAPL comparison.
+- Saved docs/AI_Data_Integrity_Review.md with clear proposed vs completed distinction and my priority evaluation.
+
+Prompt 15 (Step 5.6 — One-page Validation Report):
+"Complete my one-page Part 5 report using the exact outline (Header, Data Collection, Data Quality Inspection with 5-row table and separate comments on invalid dates/negative volume/gaps > 3 days, AI Assisted Data Integrity Evaluation distinguishing performed vs proposed checks, and Findings and Conclusion), using my real values from data_quality_summary.csv and AI_Data_Integrity_Review.md."
+
+What I did with the response:
+- Built report in Microsoft Word using real values from outputs/data_quality_summary.csv (251 records, 0 missing, 0 duplicate dates, 0 invalid OHLC, PASS for all 5 tickers).
+- Exported both outputs/Part5_Data_Gathering_Validation_Report.docx and .pdf, verified PDF is exactly one page with no placeholders.
+
+========================================================================
+
+[END OF AI LOG]
+Final Verification Statement:
+I confirm that all AI suggestions, code snippets, and documentation drafts in this log were manually verified by me through actual execution in VS Code, inspection of real CSV outputs, and comparison with official provider documentation. No API keys or sensitive credentials were shared with any AI platform. All final scripting, calculations, and submissions were performed by me.
