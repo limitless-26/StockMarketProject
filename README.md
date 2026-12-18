@@ -31,7 +31,7 @@ Python 3.13, pandas, numpy, matplotlib, scikit-learn, yfinance, requests, Jupyte
 - [x] Environment set up (Python, VS Code, JupyterLab, required libraries installed and verified)
 - [x] AAPL Alpha Vantage script (`scripts/fetch_aapl_alpha.py` completed and verified)
 - [x] yfinance sample CSV (`data/raw/aapl_sample.csv` generated with 7 required columns)
-- [ ] Repo created (update to `[x]` once pushed to GitHub)
+- [x] Repo created in README.md
 
 ## Future work (planned)
 - Five-ticker collection (`AAPL`, `MSFT`, `TSLA`, `AMZN`, `GOOG`) for one year of daily OHLCV data
