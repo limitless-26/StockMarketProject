@@ -1,0 +1,11 @@
+AI PROMPT LOG (one entry per use; final prompts + relevant responses summarised)
+=======================================================================
+Entry #   :
+Step      :
+Tool/ver  :
+Date      :
+Final prompt:
+Response summary:
+What I verified and how:
+Action taken / outcome:
+-----------------------------------------------------------------------
